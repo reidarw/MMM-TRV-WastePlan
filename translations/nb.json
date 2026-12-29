@@ -3,5 +3,6 @@
   "day": "dag",
   "today": "I dag",
   "week": "Uke",
-  "loading": "Laster"
+  "loading": "Laster",
+  "unavailable": "Ingen tømmeplan"
 }

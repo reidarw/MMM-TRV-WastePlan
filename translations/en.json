@@ -3,5 +3,6 @@
   "day": "day",
   "today": "Today",
   "week": "Week",
-  "loading": "Loading"
+  "loading": "Loading",
+  "unavailable": "No waste plan"
 }
