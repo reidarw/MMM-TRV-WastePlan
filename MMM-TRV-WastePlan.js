@@ -99,6 +99,18 @@ Module.register("MMM-TRV-WastePlan", {
 
         let weekContainer, labelContainer, weekInfo, trashInfo, wasteType;
 
+        // trv.no may return fewer entries than numberOfWeeks (or none, or an
+        // error payload); indexing past the end used to throw in getDom and
+        // leave the module stuck on "Loading...".
+        const calendar = (this.wastePlan && Array.isArray(this.wastePlan.calendar))
+            ? this.wastePlan.calendar.filter(e => e && e.dato)
+            : [];
+        if (!calendar.length) {
+            wrapper.innerHTML = this.translate("unavailable");
+            wrapper.className = "dimmed light small";
+            return wrapper;
+        }
+
         moment.locale();
         let today = moment().startOf("day");
 
@@ -118,11 +130,12 @@ Module.register("MMM-TRV-WastePlan", {
             weeks++;
         }
 
-        for (i = 0; i < weeks; i++) {
+        weeks = Math.min(weeks, calendar.length);
+        for (let i = 0; i < weeks; i++) {
             weekContainer = document.createElement("div");
             weekContainer.className = 'trv-waste-plan-week-container';
             labelContainer = document.createElement("div");
-            weekInfo = this.wastePlan.calendar[i];
+            weekInfo = calendar[i];
             let pickUpDate = moment(weekInfo.dato).add(this.config.weekDay, 'days');
         
             wasteType = weekInfo.fraksjon;

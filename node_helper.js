@@ -34,7 +34,7 @@ module.exports = node_helper.create({
                 this.sendSocketNotification('WASTE_PLAN', defaultErrorData);
             });
 
-            req.setTimeout(5000, () => {
+            req.setTimeout(15000, () => {
                 console.error('Request timed out');
                 req.abort();
                 this.sendSocketNotification('WASTE_PLAN', defaultErrorData);
