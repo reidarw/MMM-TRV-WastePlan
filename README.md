@@ -29,27 +29,31 @@ and insert your own id.
     module: 'MMM-TRV-WastePlan',
     position: 'top_left',
     config: {
-        id: 'e7853926-00f5-43ca-97b3-f013549b317b'
+        id: '2cc915fb-f514-4bbe-827a-61aabfeb82ca'
     }
  },
 ```
 **Note:** 
-The id can be found at https://trv.no/wp-json/wasteplan/v2/adress/?s=Your+street+name+21
+The id can be found at https://trv.no/wp-json/trv/v1/adresse-sok?s=Your+street+name+21
 
-Example:  https://trv.no/wp-json/wasteplan/v2/adress/?s=Lokes+veg+24
+Example:  https://trv.no/wp-json/trv/v1/adresse-sok?s=Lokes+veg+24
 
 Returns:
 ```
-[{"id":"e7853926-00f5-43ca-97b3-f013549b317b","adresse":"Lokes Veg 24"}]
+[{"id":"2cc915fb-f514-4bbe-827a-61aabfeb82ca","adresse":"Lokes Veg 24"}]
 ```
-Use the ID e7853926-00f5-43ca-97b3-f013549b317b
+Use the ID 2cc915fb-f514-4bbe-827a-61aabfeb82ca
+
+### Upgrading from a version before 2027
+TRV replaced its API for the 2027 calendar, and **all ids have changed**. Look up your address again
+with the link above and replace `id` in your `config/config.js`. The `weekDay` option is no longer
+used, since TRV now returns the exact pickup date. You can remove it.
 
 ## Optional config
 | **Option** | **Description** |
 | --- | --- |
 | `header` | Alternative header. Set as empty string to remove. Default: "Tømmeplan" |
 | `numberOfWeeks` | Number of weeks to display. Default: 3 |
-| `weekDay` | The number of the day in the week when the trash usually get picked up. Monday = 0, Tuesday = 1, Wednesday = 2, Thursday = 3, Friday = 4. Default: 3 |
 | `blnNumberOfDays` | Display number of days until pickup. Default: true |
 | `blnDate` | Display date for next pickup. Default: false |
 | `dateFormat` | If blnDate is true, this date format will be used. Default: DD. MMM |

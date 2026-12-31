@@ -6,11 +6,10 @@
 
 Module.register("MMM-TRV-WastePlan", {
     defaults: {
-        // Find your ID here: https://trv.no/wp-json/wasteplan/v2/adress/?s=Your+Address+12
-        id: 'e7853926-00f5-43ca-97b3-f013549b317b',
+        // Find your ID here: https://trv.no/wp-json/trv/v1/adresse-sok?s=Your+Address+12
+        id: '2cc915fb-f514-4bbe-827a-61aabfeb82ca',
         header: 'Tømmeplan',
         numberOfWeeks: 3,
-        weekDay: 0, // Monday
         blnNumberOfDays: true,
         blnDate: false,
         dateFormat: "DD. MMM",
@@ -54,7 +53,10 @@ Module.register("MMM-TRV-WastePlan", {
 
     socketNotificationReceived: function(notification, payload) {
         if (notification === "WASTE_PLAN") {
-            this.wastePlan = payload; 
+            // Keep showing the last plan if an update fails.
+            if (!payload.error || !this.loaded) {
+                this.wastePlan = payload;
+            }
             this.loaded = true;
             this.updateDom(1000);
         }
@@ -136,7 +138,7 @@ Module.register("MMM-TRV-WastePlan", {
             weekContainer.className = 'trv-waste-plan-week-container';
             labelContainer = document.createElement("div");
             weekInfo = calendar[i];
-            let pickUpDate = moment(weekInfo.dato).add(this.config.weekDay, 'days');
+            let pickUpDate = moment(weekInfo.dato);
         
             wasteType = weekInfo.fraksjon;
             trashInfo = this.config.blnLabel ? wasteType : '';
